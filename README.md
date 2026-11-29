@@ -32,4 +32,5 @@ latexmk -cd -pdf -interaction=nonstopmode -halt-on-error CV/cv.tex LOP/lop.tex
 ```
 
 Commit the updated `.tex` and `.pdf` files. LaTeX temporary files are ignored.
-The CV uses the shared photograph at `Pictures/portrait.jpg`.
+The CV uses `Pictures/cv-portrait.jpg`, a cropped and resized version of
+`Pictures/portrait.jpg`.
