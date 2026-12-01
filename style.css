@@ -142,7 +142,9 @@ a:hover {
 }
 
 a:focus-visible,
-.abstract-toggle:focus-visible {
+.abstract-toggle:focus-visible,
+.citation-toggle:focus-visible,
+.citation-copy:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
     border-radius: 2px;
@@ -185,7 +187,8 @@ a:focus-visible,
     font-weight: 600;
 }
 
-.abstract-toggle {
+.abstract-toggle,
+.citation-toggle {
     padding: 0;
     border: 0;
     background: none;
@@ -195,12 +198,15 @@ a:focus-visible,
 }
 
 .abstract-toggle:hover,
-.abstract-toggle[aria-expanded="true"] {
+.abstract-toggle[aria-expanded="true"],
+.citation-toggle:hover,
+.citation-toggle[aria-expanded="true"] {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-.publication-abstract {
+.publication-abstract,
+.publication-citation {
     margin-top: 14px;
     padding: 14px 18px;
     background: var(--abstract-background);
@@ -235,6 +241,40 @@ a:focus-visible,
     overflow-x: auto;
     overflow-y: hidden;
     vertical-align: middle;
+}
+
+.citation-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.citation-copy {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--abstract-border);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.citation-copy:hover {
+    border-color: var(--accent);
+}
+
+.publication-citation pre {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 .teaching-table {

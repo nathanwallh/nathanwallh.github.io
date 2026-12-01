@@ -45,17 +45,34 @@ function typesetAbstract(abstract) {
     return abstractTypesetting.get(abstract);
 }
 
-document.querySelectorAll(".abstract-toggle").forEach((button) => {
-    const abstract = document.getElementById(button.getAttribute("aria-controls"));
+document.querySelectorAll(".abstract-toggle, .citation-toggle").forEach((button) => {
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    const isAbstract = panel.classList.contains("publication-abstract");
 
     button.addEventListener("click", () => {
         const expanded = button.getAttribute("aria-expanded") === "true";
         button.setAttribute("aria-expanded", String(!expanded));
-        abstract.hidden = expanded;
+        panel.hidden = expanded;
 
-        if (!expanded) {
-            typesetAbstract(abstract)
+        if (!expanded && isAbstract) {
+            typesetAbstract(panel)
                 .catch((error) => console.warn("The abstract is available, but its equations could not be typeset.", error));
+        }
+    });
+});
+
+document.querySelectorAll(".publication-citation").forEach((citation) => {
+    const copyButton = citation.querySelector(".citation-copy");
+    const status = citation.querySelector(".citation-copy-status");
+    const bibtex = citation.querySelector("code");
+
+    copyButton.addEventListener("click", async () => {
+        status.textContent = "";
+        try {
+            await navigator.clipboard.writeText(bibtex.textContent);
+            status.textContent = "Copied!";
+        } catch {
+            status.textContent = "Select the BibTeX text to copy it manually.";
         }
     });
 });
